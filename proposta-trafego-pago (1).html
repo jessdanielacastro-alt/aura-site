@@ -1,0 +1,2152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta | AURA ads + performance</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0d0d0d;
+    --dark: #141414;
+    --card: #1a1a1a;
+    --border: #2a2a2a;
+    --amber: #C8721A;
+    --amber-light: #E08430;
+    --green: #22c55e;
+    --white: #f5f5f5;
+    --muted: #888;
+    --soft: #555;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ── TYPOGRAPHY ── */
+  .display {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+  }
+
+  .label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(13,13,13,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+  .nav-logo .logo-main span { color: var(--amber); }
+  .nav-logo .logo-sub {
+    font-family: 'Inter', sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 3px;
+  }
+  .nav-logo .logo-sub img {
+    height: 10px;
+    width: auto;
+    opacity: 0.55;
+    filter: brightness(0) invert(1);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: var(--amber);
+    color: #fff;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--amber-light); transform: translateY(-1px); }
+
+  /* ── SECTIONS ── */
+  section { position: relative; z-index: 1; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 48px 80px;
+    background: radial-gradient(ellipse 80% 60% at 60% 50%, rgba(200,114,26,0.12) 0%, transparent 70%);
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 32px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--amber);
+  }
+
+  .hero-title {
+    font-size: clamp(56px, 8vw, 110px);
+    max-width: 900px;
+    margin-bottom: 28px;
+  }
+  .hero-title em {
+    font-style: normal;
+    color: var(--amber);
+  }
+
+  .hero-sub {
+    max-width: 520px;
+    color: #aaa;
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--amber);
+    color: #fff;
+    padding: 16px 36px;
+    border-radius: 100px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-primary:hover { background: var(--amber-light); transform: translateY(-2px); }
+
+  .btn-ghost {
+    color: var(--muted);
+    font-size: 14px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--white); }
+
+  .hero-validity {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .validity-badge {
+    background: rgba(200,114,26,0.15);
+    border: 1px solid rgba(200,114,26,0.3);
+    color: var(--amber);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .validity-text { color: var(--soft); font-size: 13px; }
+
+  /* ── QUOTE ── */
+  #quote {
+    padding: 48px 48px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+  }
+  .quote-text {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(20px, 3vw, 32px);
+    font-weight: 700;
+    color: var(--white);
+    max-width: 780px;
+    margin: 0 auto;
+    line-height: 1.4;
+  }
+  .quote-text em { font-style: normal; color: var(--amber); }
+
+  /* ── SOBRE NÓS ── */
+  #sobre {
+    padding: 100px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .sobre-label { margin-bottom: 20px; }
+  .sobre-title {
+    font-size: clamp(40px, 5vw, 64px);
+    margin-bottom: 24px;
+  }
+  .sobre-title em { font-style: normal; color: var(--amber); }
+  .sobre-text {
+    color: #999;
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+
+  .sobre-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    max-width: 400px;
+    margin-top: 32px;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+  }
+  .stat-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--amber);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-desc { color: var(--muted); font-size: 13px; }
+
+  /* ── MÉTODO ── */
+  #metodo {
+    padding: 100px 48px;
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+  }
+  .metodo-header {
+    max-width: 1200px;
+    margin: 0 auto 64px;
+    text-align: center;
+  }
+  .metodo-title {
+    font-size: clamp(40px, 5vw, 64px);
+    margin: 16px 0 20px;
+  }
+  .metodo-sub { color: #999; max-width: 560px; margin: 0 auto; }
+
+  .metodo-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .metodo-step {
+    background: var(--card);
+    padding: 32px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.2s;
+  }
+  .metodo-step:first-child { border-radius: 16px 0 0 16px; }
+  .metodo-step:last-child { border-radius: 0 16px 16px 0; }
+  .metodo-step:hover { background: #222; }
+
+  .step-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--white);
+  }
+  .step-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* ── DIFERENCIAIS ── */
+  #diferenciais {
+    padding: 100px 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .dif-header { margin-bottom: 64px; }
+  .dif-title {
+    font-size: clamp(40px, 5vw, 64px);
+    margin: 16px 0;
+  }
+
+  .dif-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .dif-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .dif-card:hover {
+    border-color: var(--amber);
+    transform: translateY(-4px);
+  }
+
+  .dif-icon {
+    width: 48px; height: 48px;
+    background: rgba(200,114,26,0.15);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+  .dif-card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .dif-card-text { color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+  /* ── METAS ── */
+  #metas {
+    padding: 100px 48px;
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+  }
+  .metas-header {
+    max-width: 1200px;
+    margin: 0 auto 64px;
+  }
+  .metas-title {
+    font-size: clamp(40px, 5vw, 64px);
+    margin: 16px 0;
+  }
+
+  .metas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .meta-card {
+    background: #fff;
+    color: #111;
+    border-radius: 20px;
+    padding: 40px;
+  }
+  .meta-icon {
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    margin-bottom: 24px;
+  }
+  .meta-icon.c1 { background: linear-gradient(135deg, #555, #222); }
+  .meta-icon.c2 { background: linear-gradient(135deg, #9b59b6, #6c3483); }
+  .meta-icon.c3 { background: linear-gradient(135deg, #3498db, #1a5276); }
+
+  .meta-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    color: #111;
+  }
+  .meta-text { font-size: 14px; color: #666; line-height: 1.7; }
+
+  /* ── JORNADA ── */
+  #jornada {
+    padding: 100px 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .jornada-header { margin-bottom: 64px; }
+  .jornada-title {
+    font-size: clamp(40px, 5vw, 64px);
+    margin: 16px 0;
+  }
+
+  .timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 24px;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--amber), var(--border));
+  }
+
+  .timeline-item {
+    display: flex;
+    gap: 40px;
+    padding-bottom: 40px;
+    position: relative;
+  }
+  .timeline-dot {
+    width: 48px; height: 48px;
+    min-width: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--amber);
+    position: relative;
+    z-index: 1;
+  }
+  .timeline-content { padding-top: 10px; }
+  .timeline-content h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .timeline-content p { color: var(--muted); font-size: 14px; }
+
+  /* ── ONBOARDING ── */
+  #onboarding {
+    padding: 100px 48px;
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+  }
+  .onb-header {
+    max-width: 1200px;
+    margin: 0 auto 64px;
+    text-align: center;
+  }
+  .onb-title {
+    font-size: clamp(40px, 5vw, 64px);
+    margin: 16px 0;
+  }
+
+  .onb-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .onb-card {
+    background: var(--card);
+    padding: 40px;
+  }
+  .onb-card:first-child { border-radius: 20px 0 0 20px; }
+  .onb-card:last-child { border-radius: 0 20px 20px 0; }
+
+  .onb-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 72px;
+    font-weight: 800;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .onb-phase {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 24px;
+    text-transform: lowercase;
+  }
+  .onb-list { list-style: none; margin-bottom: 24px; }
+  .onb-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .onb-list li::before {
+    content: '→';
+    color: var(--amber);
+    font-size: 12px;
+  }
+  .onb-prazo {
+    display: inline-block;
+    padding: 8px 16px;
+    background: rgba(200,114,26,0.15);
+    border: 1px solid rgba(200,114,26,0.3);
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--amber);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── CLIENTES ── */
+  #clientes {
+    padding: 100px 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .clientes-header { margin-bottom: 48px; text-align: center; }
+  .clientes-title {
+    font-size: clamp(36px, 4vw, 56px);
+    margin: 16px 0 12px;
+  }
+  .clientes-sub { color: var(--muted); font-size: 15px; }
+
+  .clientes-logos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .logo-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: border-color 0.2s, transform 0.2s;
+    min-height: 100px;
+  }
+  .logo-card:hover {
+    border-color: var(--amber);
+    transform: translateY(-3px);
+  }
+  .logo-card img {
+    max-width: 120px;
+    max-height: 48px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+  .logo-card:hover img { opacity: 1; }
+  .logo-card .logo-fallback {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  @media (max-width: 700px) {
+    .clientes-logos { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ── INVESTIMENTO ── */
+  #investimento {
+    padding: 100px 48px;
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+  }
+  .inv-header {
+    max-width: 1200px;
+    margin: 0 auto 64px;
+    text-align: center;
+  }
+  .inv-title {
+    font-size: clamp(40px, 5vw, 64px);
+    margin: 16px 0;
+  }
+
+  .inv-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .inv-card {
+    background: var(--amber);
+    border-radius: 24px;
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .inv-card::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+  }
+
+  .inv-plan {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 28px;
+    text-transform: lowercase;
+  }
+
+  .inv-features { list-style: none; margin-bottom: 36px; }
+  .inv-features li {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    font-size: 14px;
+    color: rgba(255,255,255,0.85);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .inv-features li::before { content: '✓'; font-weight: 700; }
+
+  .inv-price-box {
+    background: var(--green);
+    border-radius: 12px;
+    padding: 16px 24px;
+    display: inline-block;
+  }
+  .inv-price {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1;
+  }
+  .inv-price-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.7);
+    margin-top: 2px;
+  }
+
+  /* ── CTA FINAL ── */
+  #cta-final {
+    padding: 120px 48px;
+    text-align: center;
+    background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(200,114,26,0.1) 0%, transparent 70%);
+  }
+  .cta-title {
+    font-size: clamp(48px, 7vw, 96px);
+    margin-bottom: 24px;
+    line-height: 1;
+  }
+  .cta-title em { font-style: normal; color: var(--amber); }
+  .cta-sub {
+    color: var(--muted);
+    font-size: 18px;
+    max-width: 480px;
+    margin: 0 auto 48px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+  }
+  .footer-logo span { color: var(--amber); }
+  .footer-text { color: var(--soft); font-size: 13px; }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+
+  /* ══════════════════════════════════════
+     MOBILE FIRST — max-width: 768px
+  ══════════════════════════════════════ */
+  @media (max-width: 768px) {
+
+    /* NAV */
+    nav { padding: 14px 20px; }
+
+    /* HERO */
+    #hero { padding: 100px 24px 60px; }
+    .hero-title { font-size: clamp(40px, 11vw, 56px); }
+    .hero-sub { font-size: 15px; }
+
+    /* QUOTE */
+    #quote { padding: 48px 24px; }
+    .quote-text { font-size: clamp(16px, 5vw, 22px); }
+
+    /* SOBRE */
+    #sobre {
+      padding: 64px 24px;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .sobre-stats { grid-template-columns: 1fr 1fr; max-width: 100%; margin-top: 24px; }
+    .stat-number { font-size: 36px; }
+
+    /* AURA ACRONYM */
+    #aura-acronym { padding: 64px 24px; }
+    .aura-header { margin-bottom: 40px; }
+    .aura-header-title { font-size: clamp(32px, 8vw, 48px); }
+    .aura-row { grid-template-columns: 56px 1fr; }
+    .aura-letter { font-size: 48px; }
+    .aura-letter-col { padding: 24px 16px; }
+    .aura-content-col { padding: 24px 20px; }
+    .aura-step-title { font-size: 18px; }
+    .aura-step-desc { font-size: 14px; }
+
+    /* MÉTODO */
+    #metodo { padding: 64px 24px; }
+    .metodo-header { margin-bottom: 40px; }
+    .metodo-grid {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+    .metodo-step:first-child { border-radius: 16px 16px 0 0; }
+    .metodo-step:last-child { border-radius: 0 0 16px 16px; }
+    .metodo-step { padding: 24px 20px; }
+    .step-number { font-size: 36px; margin-bottom: 12px; }
+
+    /* DIFERENCIAIS */
+    #diferenciais { padding: 64px 24px; }
+    .dif-grid { grid-template-columns: 1fr; gap: 16px; }
+    .dif-card { padding: 28px 24px; }
+    .dif-title { font-size: clamp(32px, 8vw, 48px); }
+
+    /* JORNADA */
+    #jornada { padding: 64px 24px; }
+    .jornada-title { font-size: clamp(32px, 8vw, 48px); }
+    .flow-map { gap: 0; }
+    .flow-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .flow-row-reverse {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      direction: ltr;
+    }
+    .flow-arrow { display: none; }
+    .flow-curve-right, .flow-curve-left { display: none; }
+    .flow-bubble { width: 80px; height: 80px; }
+    .flow-label { font-size: 11px; }
+    .flow-tags { display: none; }
+    .flow-detail { padding: 24px 20px; margin-top: 24px; }
+    .snake-detail-title { font-size: 18px; }
+
+    /* ONBOARDING */
+    #onboarding { padding: 64px 24px; }
+    .onb-header { margin-bottom: 40px; }
+    .onb-title { font-size: clamp(32px, 8vw, 48px); }
+    .onb-grid { grid-template-columns: 1fr; gap: 2px; }
+    .onb-card { padding: 28px 24px; }
+    .onb-card:first-child { border-radius: 20px 20px 0 0; }
+    .onb-card:last-child { border-radius: 0 0 20px 20px; }
+    .onb-num { font-size: 48px; }
+
+    /* CLIENTES */
+    #clientes { padding: 64px 24px; }
+    .clientes-title { font-size: clamp(28px, 7vw, 40px); }
+    .clientes-logos { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .logo-card { padding: 20px 12px; min-height: 80px; }
+
+    /* PARCERIAS */
+    #parcerias { padding: 48px 24px; }
+
+    /* FEEDBACKS */
+    #feedbacks { padding: 64px 24px; }
+    .feedbacks-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .feedbacks-title { font-size: clamp(28px, 7vw, 40px); }
+
+    /* INVESTIMENTO */
+    #investimento { padding: 64px 24px; }
+    .inv-title { font-size: clamp(32px, 8vw, 48px); }
+    .inv-grid { grid-template-columns: 1fr; max-width: 100%; gap: 16px; }
+    .inv-card { padding: 32px 28px; }
+    .inv-plan { font-size: 28px; }
+    .inv-price { font-size: 28px; }
+
+    /* CTA FINAL */
+    #cta-final { padding: 80px 24px; }
+    .cta-title { font-size: clamp(36px, 9vw, 56px); line-height: 1.05; }
+
+    /* FOOTER */
+    footer { padding: 24px; flex-direction: column; gap: 8px; text-align: center; }
+  }
+
+  /* Extra small screens */
+  @media (max-width: 400px) {
+    .hero-title { font-size: 36px; }
+    .clientes-logos { grid-template-columns: 1fr 1fr; }
+    .feedbacks-grid { grid-template-columns: 1fr; }
+    .sobre-stats { grid-template-columns: 1fr 1fr; }
+  }
+
+
+  @media (prefers-reduced-motion: reduce) {
+    .fade-up { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* ── AURA ACRONYM ── */
+  #aura-acronym {
+    padding: 100px 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .aura-header { margin-bottom: 64px; }
+  .aura-header-title {
+    font-size: clamp(40px, 5vw, 64px);
+    margin: 16px 0 16px;
+  }
+  .aura-header-sub {
+    color: var(--muted);
+    max-width: 560px;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .aura-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .aura-row {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    align-items: stretch;
+    background: var(--card);
+    border-radius: 0;
+    overflow: hidden;
+    transition: background 0.2s;
+  }
+  .aura-row:first-child { border-radius: 20px 20px 0 0; }
+  .aura-row:last-child  { border-radius: 0 0 20px 20px; }
+  .aura-row:hover { background: #1f1f1f; }
+
+  .aura-letter-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+    border-right: 1px solid var(--border);
+    position: relative;
+  }
+  .aura-letter {
+    font-family: 'Syne', sans-serif;
+    font-size: 72px;
+    font-weight: 800;
+    color: var(--amber);
+    line-height: 1;
+  }
+
+  .aura-content-col {
+    padding: 40px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+  }
+  .aura-step-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .aura-step-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+  }
+  .aura-step-desc {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 640px;
+    margin-top: 4px;
+  }
+
+  @media (max-width: 600px) {
+    .aura-row { grid-template-columns: 72px 1fr; }
+    .aura-letter { font-size: 48px; }
+    .aura-content-col { padding: 28px 24px; }
+    .aura-step-title { font-size: 18px; }
+  }
+
+
+  /* ── JORNADA PATH ── */
+  #jornada {
+    padding: 100px 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .jornada-header { margin-bottom: 56px; }
+  .jornada-title { font-size: clamp(40px, 5vw, 64px); margin: 16px 0; }
+
+  .path-wrapper {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .path-steps {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 4px;
+  }
+
+  .path-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .path-node {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--soft);
+    transition: all 0.25s ease;
+    position: relative;
+    z-index: 1;
+  }
+
+  .path-step.active .path-node,
+  .path-step:hover .path-node {
+    border-color: var(--amber);
+    background: var(--amber);
+    color: #fff;
+    transform: scale(1.1);
+  }
+
+  .path-step.visited .path-node {
+    border-color: rgba(200,114,26,0.4);
+    color: var(--amber);
+  }
+
+  .path-connector {
+    width: 1px;
+    height: 32px;
+    background: var(--border);
+    transition: background 0.25s;
+  }
+  .path-step.active .path-connector,
+  .path-step.visited .path-connector {
+    background: rgba(200,114,26,0.35);
+  }
+
+  .path-content {
+    position: relative;
+    min-height: 160px;
+  }
+
+  .path-panel {
+    display: none;
+    animation: fadeSlide 0.3s ease;
+  }
+  .path-panel.active { display: block; }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .path-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--amber);
+    margin-bottom: 12px;
+  }
+  .path-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 16px;
+    line-height: 1.15;
+  }
+  .path-desc {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.75;
+    max-width: 480px;
+    margin-bottom: 32px;
+  }
+
+  .path-nav {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .path-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 10px 20px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Inter', sans-serif;
+  }
+  .path-btn:hover, .path-btn.next {
+    border-color: var(--amber);
+    color: var(--white);
+  }
+  .path-btn.next { background: var(--amber); border-color: var(--amber); color: #fff; }
+  .path-btn:disabled { opacity: 0.25; cursor: default; }
+
+  @media (max-width: 600px) {
+    .path-wrapper { grid-template-columns: 1fr; }
+    .path-steps { flex-direction: row; padding-top: 0; margin-bottom: 32px; }
+    .path-connector { width: 24px; height: 1px; }
+    .path-step { flex-direction: row; }
+    .path-node { width: 32px; height: 32px; font-size: 11px; }
+  }
+
+  /* ── PARCERIAS ── */
+  #parcerias {
+    padding: 80px 48px;
+    border-top: 1px solid var(--border);
+  }
+  .parcerias-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .parcerias-label { margin-bottom: 32px; }
+  .parcerias-track {
+    overflow: hidden;
+    -webkit-mask: linear-gradient(90deg, transparent, white 10%, white 90%, transparent);
+    mask: linear-gradient(90deg, transparent, white 10%, white 90%, transparent);
+  }
+  .parcerias-row {
+    display: flex;
+    gap: 16px;
+    animation: scroll-left 18s linear infinite;
+    width: max-content;
+  }
+  .parcerias-track:hover .parcerias-row { animation-play-state: paused; }
+  @keyframes scroll-left {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  .parceria-pill {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 12px 28px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    white-space: nowrap;
+    transition: border-color 0.2s, color 0.2s;
+    flex-shrink: 0;
+  }
+  .parceria-pill:hover { border-color: var(--amber); color: var(--white); }
+
+  /* ── SNAKE JORNADA ── */
+  .snake-wrapper {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+    max-width: 900px;
+  }
+  .snake-step {
+    position: relative;
+    padding: 0 8px 40px;
+    cursor: pointer;
+  }
+  /* connectors between steps */
+  .snake-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+  }
+  /* row 1 (steps 1-4): right arrows */
+  .snake-step[data-step="0"]::after,
+  .snake-step[data-step="1"]::after,
+  .snake-step[data-step="2"]::after {
+    top: 20px; right: -8px;
+    width: 16px; height: 1px;
+    background: var(--border);
+  }
+  /* step 4 connector going down */
+  .snake-step[data-step="3"]::after {
+    bottom: 0; left: 50%;
+    width: 1px; height: 40px;
+    background: var(--border);
+    transform: translateX(-50%);
+  }
+  /* row 2 (steps 5-8): left arrows */
+  .snake-step[data-step="4"]::after,
+  .snake-step[data-step="5"]::after,
+  .snake-step[data-step="6"]::after {
+    top: 20px; left: -8px;
+    width: 16px; height: 1px;
+    background: var(--border);
+  }
+  /* row 2 is reversed */
+  .snake-row-2 {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    direction: rtl;
+  }
+  .snake-row-2 .snake-step { direction: ltr; }
+
+  .snake-node {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--soft);
+    transition: all 0.25s;
+    margin-bottom: 12px;
+  }
+  .snake-step.active .snake-node,
+  .snake-step:hover .snake-node {
+    border-color: var(--amber);
+    background: var(--amber);
+    color: #fff;
+    transform: scale(1.15);
+  }
+  .snake-step.visited .snake-node {
+    border-color: rgba(200,114,26,0.4);
+    color: var(--amber);
+  }
+  .snake-step-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .snake-step-desc {
+    font-size: 12px;
+    color: var(--soft);
+    line-height: 1.5;
+    max-width: 140px;
+  }
+  .snake-step.active .snake-step-label { color: var(--amber); }
+
+  .snake-detail {
+    margin-top: 48px;
+    padding: 32px 40px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    border-left: 3px solid var(--amber);
+    max-width: 900px;
+    animation: fadeSlide 0.3s ease;
+  }
+  .snake-detail-num {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--amber);
+    margin-bottom: 8px;
+  }
+  .snake-detail-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .snake-detail-desc { color: var(--muted); font-size: 15px; line-height: 1.7; }
+
+  @media (max-width: 700px) {
+    .snake-wrapper { grid-template-columns: repeat(2, 1fr); }
+    .snake-row-2 { grid-template-columns: repeat(2, 1fr); }
+    .snake-step[data-step="1"]::after,
+    .snake-step[data-step="3"]::after,
+    .snake-step[data-step="5"]::after { display: none; }
+  }
+
+  /* ── FLOW MAP JORNADA ── */
+  .flow-map {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 1100px;
+    position: relative;
+  }
+
+  .flow-row {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    position: relative;
+  }
+
+  .flow-row-reverse {
+    flex-direction: row-reverse;
+    margin-top: -1px;
+  }
+
+  .flow-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    flex: 1;
+    padding: 16px 8px;
+  }
+
+  .flow-bubble {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--card);
+    gap: 4px;
+    transition: all 0.25s ease;
+    position: relative;
+  }
+
+  .flow-node.active .flow-bubble,
+  .flow-node:hover .flow-bubble {
+    border-color: var(--amber);
+    background: rgba(200,114,26,0.12);
+    transform: scale(1.08);
+  }
+
+  .flow-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--amber);
+  }
+
+  .flow-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--white);
+    text-align: center;
+    line-height: 1.2;
+    padding: 0 6px;
+  }
+
+  .flow-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    justify-content: center;
+    max-width: 120px;
+  }
+
+  .flow-tags span {
+    font-size: 10px;
+    color: var(--soft);
+    background: var(--dark);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 2px 8px;
+    white-space: nowrap;
+  }
+
+  .flow-node.active .flow-tags span {
+    border-color: rgba(200,114,26,0.3);
+    color: var(--muted);
+  }
+
+  .flow-arrow {
+    font-size: 20px;
+    color: var(--border);
+    flex-shrink: 0;
+    padding: 0 4px;
+    padding-bottom: 40px; /* align with bubble center */
+  }
+
+  .flow-curve-right,
+  .flow-curve-left {
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 22px;
+    color: var(--amber);
+    opacity: 0.5;
+  }
+  .flow-curve-left {
+    right: auto;
+    left: -20px;
+  }
+
+  .flow-detail {
+    margin-top: 40px;
+    padding: 32px 40px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    border-left: 3px solid var(--amber);
+    max-width: 1100px;
+    animation: fadeSlide 0.3s ease;
+  }
+
+  @media (max-width: 700px) {
+    .flow-map { gap: 0; }
+    .flow-bubble { width: 72px; height: 72px; }
+    .flow-label { font-size: 10px; }
+    .flow-tags { display: none; }
+    .flow-curve-right, .flow-curve-left { display: none; }
+  }
+
+  /* ── FEEDBACKS ── */
+  #feedbacks {
+    padding: 100px 48px;
+    border-top: 1px solid var(--border);
+  }
+  .feedbacks-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .feedbacks-header { margin-bottom: 56px; }
+  .feedbacks-title {
+    font-size: clamp(36px, 4.5vw, 56px);
+    margin: 16px 0 10px;
+  }
+  .feedbacks-sub { color: var(--muted); font-size: 15px; }
+
+  .feedbacks-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .wpp-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+    cursor: zoom-in;
+  }
+  .wpp-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(200,114,26,0.4);
+  }
+
+  /* placeholder when no image */
+  .wpp-placeholder {
+    aspect-ratio: 9/16;
+    background: #111;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--soft);
+    font-size: 13px;
+    text-align: center;
+    padding: 24px;
+  }
+  .wpp-placeholder-icon {
+    font-size: 32px;
+    opacity: 0.3;
+  }
+  .wpp-placeholder-text {
+    font-size: 12px;
+    color: var(--soft);
+    line-height: 1.5;
+  }
+
+  .wpp-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* lightbox */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-height: 90vh;
+    max-width: 90vw;
+    border-radius: 16px;
+    object-fit: contain;
+  }
+  .lightbox-close {
+    position: absolute;
+    top: 24px; right: 32px;
+    font-size: 28px;
+    color: var(--muted);
+    cursor: pointer;
+    background: none;
+    border: none;
+    line-height: 1;
+    transition: color 0.2s;
+  }
+  .lightbox-close:hover { color: var(--white); }
+
+  @media (max-width: 768px) {
+    .feedbacks-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .feedbacks-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span class="logo-main">AURA <span>ads</span></span>
+    <span class="logo-sub">
+      + performance
+    </span>
+  </div>
+
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-eyebrow fade-up">
+    <span class="label">Proposta Ads + Performance</span>
+  </div>
+  <h1 class="display hero-title fade-up">
+    Esta é a sua<br>última proposta<br>de <em>tráfego.</em>
+  </h1>
+  <p class="hero-sub fade-up">
+    A venda não acontece no anúncio. Acontece na jornada.
+  </p>
+
+</section>
+
+<!-- QUOTE -->
+<section id="quote">
+  <p class="quote-text fade-up">
+    "Não é a quantidade de vezes que você fala do seu produto que vai fazer você vender é o tamanho da <em>conexão que você gera.</em>"
+  </p>
+</section>
+
+<!-- SOBRE NÓS -->
+<section>
+<div id="sobre">
+  <div class="fade-up">
+    <h2 class="display sobre-title" style="font-size:clamp(28px,3.5vw,48px);">Especialista em mídia paga e <em>performance.</em></h2>
+    <p class="sobre-text">O maior propósito durante esses +8 anos de experiência é direcionar com clareza as empresas e com isso conseguirem aumentar sua presença online de forma estratégica e sem hackzinho. Ao longo desse tempo, trabalhamos com empresas de diversos tamanhos, mas sempre focados em criar estratégias que tragam resultados sustentáveis e consistentes.</p>
+  </div>
+  <div class="sobre-stats fade-up">
+    <div class="stat-card">
+      <div class="stat-number">+8</div>
+      <div class="stat-desc">Anos de experiência em mídia paga</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">+60</div>
+      <div class="stat-desc">Empresas atendidas</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- AURA ACRONYM -->
+<section>
+<div id="aura-acronym">
+  <div class="aura-header fade-up">
+    <p class="label">O que significa</p>
+    <h2 class="display aura-header-title">O acrônimo <span style="color:var(--amber)">AURA</span></h2>
+    <p class="aura-header-sub">Cada letra representa uma etapa essencial da jornada. Da atração ao crescimento escalável.</p>
+  </div>
+  <div class="aura-steps fade-up">
+    <div class="aura-row">
+      <div class="aura-letter-col">
+        <span class="aura-letter">A</span>
+      </div>
+      <div class="aura-content-col">
+        <span class="aura-step-label">Etapa 1</span>
+        <h3 class="aura-step-title">Aquisição</h3>
+        <p class="aura-step-desc">Atrair pessoas qualificadas para o seu ecossistema por meio de anúncios e conteúdo estratégico. O primeiro contato entre a marca e o público certo.</p>
+      </div>
+    </div>
+    <div class="aura-row">
+      <div class="aura-letter-col">
+        <span class="aura-letter">U</span>
+      </div>
+      <div class="aura-content-col">
+        <span class="aura-step-label">Etapa 2</span>
+        <h3 class="aura-step-title">Unidade de Percepção</h3>
+        <p class="aura-step-desc">Criar familiaridade e confiança com a marca, fazendo com que o público passe a perceber valor antes da oferta. Aquecimento inteligente.</p>
+      </div>
+    </div>
+    <div class="aura-row">
+      <div class="aura-letter-col">
+        <span class="aura-letter">R</span>
+      </div>
+      <div class="aura-content-col">
+        <span class="aura-step-label">Etapa 3</span>
+        <h3 class="aura-step-title">Resposta</h3>
+        <p class="aura-step-desc">Transformar interesse em ação — seja uma venda, um lead ou um contato. A conversão como consequência natural de uma jornada bem construída.</p>
+      </div>
+    </div>
+    <div class="aura-row">
+      <div class="aura-letter-col">
+        <span class="aura-letter">A</span>
+      </div>
+      <div class="aura-content-col">
+        <span class="aura-step-label">Etapa 4</span>
+        <h3 class="aura-step-title">Amplificação</h3>
+        <p class="aura-step-desc">Escalar o que está funcionando: aumentar o investimento, expandir públicos e potencializar os resultados de forma sustentável e consistente.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- MÉTODO AURA -->
+<section id="metodo">
+  <div class="metodo-header fade-up">
+    <p class="label">Nossa metodologia</p>
+    <h2 class="display metodo-title">Método <span style="color:var(--amber)">AURA</span></h2>
+    <p class="metodo-sub">Combinamos a visão criativa da publicidade com a precisão analítica da performance para criar estratégias completas.</p>
+  </div>
+  <div class="metodo-grid fade-up">
+    <div class="metodo-step">
+      <div class="step-number">01</div>
+      <div class="step-title">Diagnóstico Estratégico</div>
+      <div class="step-desc">Mapeamento do público-alvo, concorrência e comportamento de mercado.</div>
+    </div>
+    <div class="metodo-step">
+      <div class="step-number">02</div>
+      <div class="step-title">Construção de Conexões</div>
+      <div class="step-desc">Campanhas de aquisição e aquecimento alinhadas a uma narrativa que engaja.</div>
+    </div>
+    <div class="metodo-step">
+      <div class="step-number">03</div>
+      <div class="step-title">Direcionamento de Conteúdo</div>
+      <div class="step-desc">Alinhamento entre estratégias orgânicas e pagas para reforçar a comunicação.</div>
+    </div>
+    <div class="metodo-step">
+      <div class="step-number">04</div>
+      <div class="step-title">Otimização de Relacionamento</div>
+      <div class="step-desc">Remarketing e ações consistentes para aumentar a confiança do público.</div>
+    </div>
+    <div class="metodo-step">
+      <div class="step-number">05</div>
+      <div class="step-title">Conversão e Escalabilidade</div>
+      <div class="step-desc">Transformar interesse em vendas e criar fluxos de crescimento sustentável.</div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section>
+<div id="diferenciais">
+  <div class="dif-header fade-up">
+    <h2 class="display dif-title">Por que nos <span style="color:var(--amber)">escolher?</span></h2>
+  </div>
+  <div class="dif-grid fade-up">
+    <div class="dif-card">
+      <div class="dif-icon">🎯</div>
+      <h3 class="dif-card-title">Estratégias Personalizadas</h3>
+      <p class="dif-card-text">Desenvolvemos estratégias alinhadas com os objetivos e necessidades específicas da sua empresa. Nada de receita de bolo.</p>
+    </div>
+    <div class="dif-card">
+      <div class="dif-icon">⚡</div>
+      <h3 class="dif-card-title">Assertividade</h3>
+      <p class="dif-card-text">As campanhas são ajustadas para aquecer o seu público-alvo, atraindo leads que têm tudo a ver com a sua marca.</p>
+    </div>
+    <div class="dif-card">
+      <div class="dif-icon">📊</div>
+      <h3 class="dif-card-title">Análise de Métricas e Insights</h3>
+      <p class="dif-card-text">Profunda compreensão das métricas de desempenho, permitindo análises precisas e ajustes estratégicos contínuos.</p>
+    </div>
+    <div class="dif-card">
+      <div class="dif-icon">🚀</div>
+      <h3 class="dif-card-title">Acompanhamento das Tendências</h3>
+      <p class="dif-card-text">Monitoramos as últimas tendências e mudanças do mercado, aplicando-as de forma oportuna para maximizar seu impacto online.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- JORNADA DO CLIENTE -->
+<section>
+<div id="jornada">
+  <div class="jornada-header fade-up">
+    <h2 class="display jornada-title">Sua jornada<br>como <span style="color:var(--amber)">cliente</span></h2>
+  </div>
+
+  <!-- Flow map: 2 rows of arrows like the reference image -->
+  <div class="flow-map fade-up">
+    <!-- Row 1: →→→ -->
+    <div class="flow-row">
+      <div class="flow-node active" data-step="0">
+        <div class="flow-bubble">
+          <span class="flow-num">01</span>
+          <span class="flow-label">Diagnóstico</span>
+        </div>
+        <div class="flow-tags">
+          <span>Negócio</span><span>Público</span><span>Mercado</span>
+        </div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node" data-step="1">
+        <div class="flow-bubble">
+          <span class="flow-num">02</span>
+          <span class="flow-label">Planejamento</span>
+        </div>
+        <div class="flow-tags">
+          <span>Metas</span><span>Canais</span><span>Budget</span>
+        </div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node" data-step="2">
+        <div class="flow-bubble">
+          <span class="flow-num">03</span>
+          <span class="flow-label">Criação</span>
+        </div>
+        <div class="flow-tags">
+          <span>Criativos</span><span>Copies</span>
+        </div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node" data-step="3">
+        <div class="flow-bubble">
+          <span class="flow-num">04</span>
+          <span class="flow-label">Testes</span>
+        </div>
+        <div class="flow-tags">
+          <span>A/B</span><span>Públicos</span>
+        </div>
+      </div>
+      <!-- curve down -->
+      <div class="flow-curve-right">↓</div>
+    </div>
+
+    <!-- Row 2: ←←← -->
+    <div class="flow-row flow-row-reverse">
+      <div class="flow-node" data-step="7">
+        <div class="flow-bubble">
+          <span class="flow-num">08</span>
+          <span class="flow-label">Escala</span>
+        </div>
+        <div class="flow-tags">
+          <span>Amplificação</span><span>Crescimento</span>
+        </div>
+      </div>
+      <div class="flow-arrow">←</div>
+      <div class="flow-node" data-step="6">
+        <div class="flow-bubble">
+          <span class="flow-num">07</span>
+          <span class="flow-label">Métricas</span>
+        </div>
+        <div class="flow-tags">
+          <span>Dados</span><span>Revisão</span>
+        </div>
+      </div>
+      <div class="flow-arrow">←</div>
+      <div class="flow-node" data-step="5">
+        <div class="flow-bubble">
+          <span class="flow-num">06</span>
+          <span class="flow-label">Conversão</span>
+        </div>
+        <div class="flow-tags">
+          <span>WhatsApp</span><span>Landing Page</span>
+        </div>
+      </div>
+      <div class="flow-arrow">←</div>
+      <div class="flow-node" data-step="4">
+        <div class="flow-bubble">
+          <span class="flow-num">05</span>
+          <span class="flow-label">Distribuição</span>
+        </div>
+        <div class="flow-tags">
+          <span>Conteúdo</span><span>Seguidores</span>
+        </div>
+      </div>
+      <!-- curve left (start of row 2) -->
+      <div class="flow-curve-left">↑</div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- ONBOARDING -->
+<section id="onboarding">
+  <div class="onb-header fade-up">
+    <p class="label">Processo de início</p>
+    <h2 class="display onb-title">Como <span style="color:var(--amber)">começamos</span></h2>
+  </div>
+  <div class="onb-grid fade-up">
+    <div class="onb-card">
+      <div class="onb-num">1</div>
+      <div class="onb-phase">onboarding</div>
+      <ul class="onb-list">
+        <li>Configuração das contas</li>
+        <li>Drive do cliente</li>
+        <li>Estudo e criação dos públicos</li>
+      </ul>
+      <span class="onb-prazo">5 dias úteis</span>
+    </div>
+    <div class="onb-card">
+      <div class="onb-num">2</div>
+      <div class="onb-phase">Distribuição</div>
+      <ul class="onb-list">
+        <li>Campanhas de anúncio</li>
+        <li>Aumento de base</li>
+        <li>Reconhecimento de marca</li>
+        <li>Conversões</li>
+      </ul>
+      <span class="onb-prazo">prazo contratual</span>
+    </div>
+    <div class="onb-card">
+      <div class="onb-num">3</div>
+      <div class="onb-phase">otimização</div>
+      <ul class="onb-list">
+        <li>Análise das métricas e funil de vendas</li>
+        <li>Otimização das campanhas</li>
+      </ul>
+      <span class="onb-prazo">prazo contratual</span>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTES -->
+<section>
+<div id="clientes">
+  <div class="clientes-header fade-up">
+    <h2 class="display clientes-title">Conheça alguns de nossos clientes e parceiros</h2>
+    <p class="clientes-sub">que confiam e confiaram no Método AURA.</p>
+  </div>
+  <div class="clientes-logos fade-up">
+    <!-- Para adicionar a logo: substitua o src="" pelo link da imagem.         -->
+    <!-- Ex: src="https://seusite.com/logo-cliente.png"                         -->
+    <!-- As logos aparecem em branco (filter invert). Para logos coloridas,     -->
+    <!-- remova a linha "filter: brightness(0) invert(1);" no CSS acima.        -->
+
+    <div class="logo-card">
+      <img src="" alt="L'Entrecôte de Paris" onerror="this.style.display='none'">
+      <span class="logo-fallback">L'Entrecôte de Paris</span>
+    </div>
+    <div class="logo-card">
+      <img src="" alt="T.T. Burger" onerror="this.style.display='none'">
+      <span class="logo-fallback">T.T. Burger</span>
+    </div>
+    <div class="logo-card">
+      <img src="" alt="Montreal" onerror="this.style.display='none'">
+      <span class="logo-fallback">Montreal</span>
+    </div>
+    <div class="logo-card">
+      <img src="" alt="Metrópoles" onerror="this.style.display='none'">
+      <span class="logo-fallback">Metrópoles</span>
+    </div>
+    <div class="logo-card">
+      <img src="" alt="BYD" onerror="this.style.display='none'">
+      <span class="logo-fallback">BYD</span>
+    </div>
+    <div class="logo-card">
+      <img src="" alt="AHK Mercosul" onerror="this.style.display='none'">
+      <span class="logo-fallback">AHK Mercosul</span>
+    </div>
+    <div class="logo-card">
+      <img src="" alt="World Gym" onerror="this.style.display='none'">
+      <span class="logo-fallback">World Gym</span>
+    </div>
+    <div class="logo-card">
+      <img src="" alt="Villela e Carvalho" onerror="this.style.display='none'">
+      <span class="logo-fallback">Villela e Carvalho</span>
+    </div>
+    <div class="logo-card">
+      <img src="" alt="One School" onerror="this.style.display='none'">
+      <span class="logo-fallback">One School</span>
+    </div>
+    <div class="logo-card">
+      <img src="" alt="Thomas Bilíngue" onerror="this.style.display='none'">
+      <span class="logo-fallback">Thomas Bilíngue</span>
+    </div>
+    <div class="logo-card">
+      <img src="" alt="Zante" onerror="this.style.display='none'">
+      <span class="logo-fallback">Zante</span>
+    </div>
+    <div class="logo-card">
+      <img src="" alt="Lofy Wellness" onerror="this.style.display='none'">
+      <span class="logo-fallback">Lofy Wellness</span>
+    </div>
+    <div class="logo-card">
+      <img src="" alt="Taiga" onerror="this.style.display='none'">
+      <span class="logo-fallback">Taiga</span>
+    </div>
+    <div class="logo-card">
+      <img src="" alt="Confraria do Camarão" onerror="this.style.display='none'">
+      <span class="logo-fallback">Confraria do Camarão</span>
+    </div>
+    <div class="logo-card">
+      <img src="" alt="Gilberto Salomão" onerror="this.style.display='none'">
+      <span class="logo-fallback">Gilberto Salomão</span>
+    </div>
+    <div class="logo-card">
+      <img src="" alt="Jornada Acenda" onerror="this.style.display='none'">
+      <span class="logo-fallback">Jornada Acenda</span>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- PARCERIAS -->
+<section>
+<div id="parcerias">
+  <div class="parcerias-inner">
+    <p class="label parcerias-label fade-up">Agências parceiras</p>
+    <div class="parcerias-track fade-up">
+      <div class="parcerias-row">
+        <span class="parceria-pill">Blumm</span>
+        <span class="parceria-pill">Tarol</span>
+        <span class="parceria-pill">Grupo Divulga</span>
+        <span class="parceria-pill">Deezys Marketing</span>
+        <span class="parceria-pill">Presença e Conexões</span>
+        <span class="parceria-pill">A2Tek</span>
+        <!-- duplicate for seamless loop -->
+        <span class="parceria-pill">Blumm</span>
+        <span class="parceria-pill">Tarol</span>
+        <span class="parceria-pill">Grupo Divulga</span>
+        <span class="parceria-pill">Deezys Marketing</span>
+        <span class="parceria-pill">Presença e Conexões</span>
+        <span class="parceria-pill">A2Tek</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- FEEDBACKS -->
+<section>
+<div id="feedbacks">
+  <div class="feedbacks-inner">
+    <div class="feedbacks-header fade-up">
+      <p class="label">Prova social</p>
+      <h2 class="display feedbacks-title">O que dizem <span style="color:var(--amber)">nossos clientes</span></h2>
+      <p class="feedbacks-sub">Prints reais de conversas com clientes e parceiros.</p>
+    </div>
+
+    <div class="feedbacks-grid fade-up">
+
+      <!-- 
+        COMO ADICIONAR UM PRINT:
+        1. Substitua o bloco .wpp-placeholder pelo código abaixo:
+           <img src="URL_DA_IMAGEM" alt="Feedback cliente">
+        2. A imagem pode ser hospedada no Google Drive, Dropbox, ou qualquer link direto.
+      -->
+
+      <div class="wpp-card" onclick="openLightbox(this)">
+        <div class="wpp-placeholder">
+          <span class="wpp-placeholder-icon">💬</span>
+          <span class="wpp-placeholder-text">Cole a URL do print aqui<br><code>src=""</code></span>
+        </div>
+        <!-- <img src="" alt="Feedback 1"> -->
+      </div>
+
+      <div class="wpp-card" onclick="openLightbox(this)">
+        <div class="wpp-placeholder">
+          <span class="wpp-placeholder-icon">💬</span>
+          <span class="wpp-placeholder-text">Cole a URL do print aqui<br><code>src=""</code></span>
+        </div>
+        <!-- <img src="" alt="Feedback 2"> -->
+      </div>
+
+      <div class="wpp-card" onclick="openLightbox(this)">
+        <div class="wpp-placeholder">
+          <span class="wpp-placeholder-icon">💬</span>
+          <span class="wpp-placeholder-text">Cole a URL do print aqui<br><code>src=""</code></span>
+        </div>
+        <!-- <img src="" alt="Feedback 3"> -->
+      </div>
+
+      <div class="wpp-card" onclick="openLightbox(this)">
+        <div class="wpp-placeholder">
+          <span class="wpp-placeholder-icon">💬</span>
+          <span class="wpp-placeholder-text">Cole a URL do print aqui<br><code>src=""</code></span>
+        </div>
+        <!-- <img src="" alt="Feedback 4"> -->
+      </div>
+
+      <div class="wpp-card" onclick="openLightbox(this)">
+        <div class="wpp-placeholder">
+          <span class="wpp-placeholder-icon">💬</span>
+          <span class="wpp-placeholder-text">Cole a URL do print aqui<br><code>src=""</code></span>
+        </div>
+        <!-- <img src="" alt="Feedback 5"> -->
+      </div>
+
+      <div class="wpp-card" onclick="openLightbox(this)">
+        <div class="wpp-placeholder">
+          <span class="wpp-placeholder-icon">💬</span>
+          <span class="wpp-placeholder-text">Cole a URL do print aqui<br><code>src=""</code></span>
+        </div>
+        <!-- <img src="" alt="Feedback 6"> -->
+      </div>
+
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<!-- INVESTIMENTO -->
+<section id="investimento">
+  <div class="inv-header fade-up">
+    <p class="label">Planos e valores</p>
+    <h2 class="display inv-title">Investimento</h2>
+  </div>
+  <div class="inv-grid fade-up">
+    <div class="inv-card">
+      <div class="inv-plan">soft</div>
+      <ul class="inv-features">
+        <li>Meta Ads ou Google Ads</li>
+        <li>Planejamento e Estratégia</li>
+        <li>Investimento inicial em anúncios de R$ 1.000/mês</li>
+        <li>Automação Manychat</li>
+        <li>Google Meu Negócio</li>
+      </ul>
+      <div class="inv-price-box">
+        <div class="inv-price">R$ 1.400</div>
+        <div class="inv-price-label">/ mês de gestão</div>
+      </div>
+    </div>
+    <div class="inv-card">
+      <div class="inv-plan">pro</div>
+      <ul class="inv-features">
+        <li>Meta Ads e Google Ads</li>
+        <li>Planejamento e Estratégia</li>
+        <li>Investimento inicial em anúncios de R$ 2.000/mês</li>
+        <li>Automação Manychat</li>
+        <li>Google Meu Negócio</li>
+      </ul>
+      <div class="inv-price-box">
+        <div class="inv-price">R$ 2.200</div>
+        <div class="inv-price-label">/ mês de gestão</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="cta-final">
+  <h2 class="display cta-title fade-up">
+    Existe um mar de oportunidades.
+  </h2>
+  <p class="cta-sub fade-up" style="font-size:22px;color:var(--muted);margin-bottom:32px;">Vamos navegar juntos?</p>
+  <div class="fade-up" style="margin-top:8px;">
+    <span class="validity-badge" style="background:rgba(200,114,26,0.15);border:1px solid rgba(200,114,26,0.3);color:var(--amber);padding:8px 18px;border-radius:100px;font-size:13px;font-weight:600;">⏳ Proposta válida por 7 dias</span>
+  </div>
+  <div class="fade-up" style="margin-top:32px;">
+    <a href="https://wa.me/5561982794376" target="_blank" class="btn-primary" style="font-size:17px; padding: 18px 44px;">Quero começar agora →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">AURA <span>ads</span><div style="font-size:10px;font-weight:400;color:var(--soft);letter-spacing:0.12em;text-transform:uppercase;margin-top:2px;">+ performance</div></div>
+  <div class="footer-text">Proposta válida por 7 dias · Método AURA</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+<script>
+  // Flow map interactive
+  const flowData = [
+    { title: 'Diagnóstico',           desc: 'Análise completa do seu negócio, público e mercado antes de qualquer anúncio ser criado.' },
+    { title: 'Planejamento',          desc: 'Definição de metas, canais e investimento ideal alinhados aos seus objetivos.' },
+    { title: 'Criação das Campanhas', desc: 'Desenvolvimento dos criativos, copies e segmentações estratégicas.' },
+    { title: 'Testes e Validação',    desc: 'Rodamos testes para identificar públicos e criativos que convertem mais.' },
+    { title: 'Distribuição',          desc: 'Distribuímos seu conteúdo e aumentamos sua base de seguidores qualificados.' },
+    { title: 'Conversão',             desc: 'Direcionamos os leads para WhatsApp ou landing page no momento certo.' },
+    { title: 'Métricas e Revisão',    desc: 'Compilamos os dados e fazemos revisão diária para ajustes precisos.' },
+    { title: 'Escala',                desc: 'Amplificamos o que está funcionando e escalamos os resultados com base em dados reais.' },
+  ];
+
+  const flowNodes  = document.querySelectorAll('.flow-node');
+  const flowNum    = document.getElementById('flowNum');
+  const flowTitle  = document.getElementById('flowTitle');
+  const flowDesc   = document.getElementById('flowDesc');
+  const flowDetail = document.getElementById('flowDetail');
+
+  function flowGoTo(idx) {
+    flowNodes.forEach(n => n.classList.toggle('active', parseInt(n.dataset.step) === idx));
+    const pad = idx < 9 ? '0' + (idx + 1) : (idx + 1);
+    flowNum.textContent   = 'ETAPA ' + pad;
+    flowTitle.textContent = flowData[idx].title;
+    flowDesc.textContent  = flowData[idx].desc;
+    flowDetail.style.animation = 'none';
+    flowDetail.offsetHeight;
+    flowDetail.style.animation = 'fadeSlide 0.3s ease';
+  }
+
+  flowNodes.forEach(node => {
+    node.addEventListener('click', () => flowGoTo(parseInt(node.dataset.step)));
+  });
+</script>
+
+
+<script>
+  function openLightbox(card) {
+    const img = card.querySelector('img');
+    if (!img || !img.src || img.src === window.location.href) return;
+    document.getElementById('lightboxImg').src = img.src;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.getElementById('lightboxImg').src = '';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+</script>
+</body>
+</html>
